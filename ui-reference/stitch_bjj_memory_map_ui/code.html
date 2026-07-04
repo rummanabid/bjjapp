@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BJJ Memory Map | Technical Mastery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#1e4c45",
+                    "secondary-container": "#fe8760",
+                    "tertiary": "#00352f",
+                    "background": "#f9f9f8",
+                    "on-error-container": "#93000a",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#732001",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f9f9f8",
+                    "tertiary-fixed": "#bcece3",
+                    "surface-container-low": "#f3f4f3",
+                    "surface-tint": "#376757",
+                    "inverse-surface": "#2e3131",
+                    "surface-container-high": "#e7e8e7",
+                    "inverse-on-surface": "#f0f1f0",
+                    "on-primary-container": "#8abda9",
+                    "surface-dim": "#d9dad9",
+                    "on-tertiary-fixed-variant": "#204e47",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#404945",
+                    "surface-container": "#edeeed",
+                    "secondary-fixed": "#ffdbd0",
+                    "secondary-fixed-dim": "#ffb59e",
+                    "on-secondary-fixed": "#3a0b00",
+                    "primary-container": "#1b4d3e",
+                    "outline": "#707974",
+                    "outline-variant": "#c0c9c3",
+                    "tertiary-fixed-dim": "#a1d0c7",
+                    "surface-variant": "#e1e3e2",
+                    "on-primary-fixed-variant": "#1d4f40",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#00201c",
+                    "primary-fixed": "#baeed9",
+                    "on-surface": "#191c1c",
+                    "on-secondary-fixed-variant": "#802909",
+                    "primary-fixed-dim": "#9ed1bd",
+                    "primary": "#003629",
+                    "on-tertiary-container": "#8dbbb2",
+                    "on-primary-fixed": "#002117",
+                    "secondary": "#a0401f",
+                    "inverse-primary": "#9ed1bd",
+                    "surface-bright": "#f9f9f8",
+                    "surface-container-highest": "#e1e3e2",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191c1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sidebar-width": "280px",
+                    "stack-sm": "8px",
+                    "container-max": "1440px",
+                    "margin-page": "40px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "mono-sm": ["JetBrains Mono"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "title-sm": ["Hanken Grotesk"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "mono-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f0f2f1;
+            color: #191c1c;
+        }
+        .mindmap-grid {
+            background-image: radial-gradient(#e1e3e2 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 229, 0.5);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-screen w-[280px] bg-surface dark:bg-on-tertiary border-r border-outline-variant dark:border-tertiary-container flex flex-col py-stack-lg z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">BJJ Memory Map</h1>
+<p class="font-label-caps text-label-caps opacity-60">Technical Mastery</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Dashboard (Active) -->
+<a class="flex items-center px-6 py-3 border-l-4 border-primary bg-tertiary-container/10 text-primary font-bold dark:text-primary-fixed" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<!-- Training Log -->
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="history_edu">history_edu</span>
+<span class="font-label-caps text-label-caps">Training Log</span>
+</a>
+<!-- Technique Library -->
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="library_books">library_books</span>
+<span class="font-label-caps text-label-caps">Technique Library</span>
+</a>
+<!-- Mind Map -->
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="account_tree">account_tree</span>
+<span class="font-label-caps text-label-caps">Mind Map</span>
+</a>
+<!-- Insights -->
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps">Insights</span>
+</a>
+</nav>
+<div class="px-6 mb-8">
+<button class="w-full py-4 bg-primary text-on-primary font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="font-label-caps text-label-caps">Record Session</span>
+</button>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+<a class="flex items-center px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors dark:text-surface-variant" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="help_outline">help_outline</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-[280px] min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-10 bg-background/80 backdrop-blur-md sticky top-0 z-40 border-b border-outline-variant/30">
+<div class="flex items-center gap-8">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full w-80 text-body-sm focus:ring-2 focus:ring-primary/20" placeholder="Search techniques, positions..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-6">
+<a class="font-title-sm text-title-sm text-primary border-b-2 border-primary font-bold" href="#">Sessions</a>
+<a class="font-title-sm text-title-sm text-on-surface-variant hover:text-primary transition-all" href="#">Techniques</a>
+<a class="font-title-sm text-title-sm text-on-surface-variant hover:text-primary transition-all" href="#">Stats</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-all" data-icon="notifications">notifications</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Practitioner Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFkx_37NeLQFsj5hHuBJxZtMYwkCBOZUhuYLeuY6uBA_KAJy-RwO7kZj_czfY3fimlpUN-o-qxyQIDFQZ6GSK0ldJjT16Uu_SEeSDV9VI-sgiUMMGb_pdLpqcV5nrpkiHObMaOxDylC-gkE5NmIYSO0ylGHlYXwkmfFqNPg5poIeoKr6ybmJr6MFDl3Qr4UrztdOJ7R2-7tHCwG3cds5VJhFTQUnIYdH_XgDeiQie5h2fz_I1SnUbVCOFlh3qpjW_hryG5sA2AzA"/>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-caps text-label-caps hover:bg-primary/90 transition-all active:scale-95">
+                    New Entry
+                </button>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-10 max-w-[1440px] mx-auto space-y-gutter">
+<!-- Hero Stats / Title Section -->
+<section class="flex flex-col md:flex-row justify-between items-end gap-6 mb-8">
+<div class="space-y-2">
+<h2 class="font-display-lg text-display-lg text-primary">Session Analytics</h2>
+<p class="text-on-surface-variant font-body-md max-w-2xl">Visualizing technical connections from June 5th: Arm Drag to Rear Naked Choke chain.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex items-center gap-4 min-w-[160px]">
+<div class="bg-primary-container/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Sessions</p>
+<p class="font-headline-md text-headline-md">12</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex items-center gap-4 min-w-[160px]">
+<div class="bg-secondary-container/10 p-2 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Retention</p>
+<p class="font-headline-md text-headline-md">84%</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Mind Map Command Center (Bento Layout) -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Mind Map (Span 8) -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden flex flex-col h-[600px] relative">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-label-caps text-label-caps text-primary uppercase">Technique Map: Chain Development</h3>
+<div class="flex gap-2">
+<button class="material-symbols-outlined p-1 hover:bg-surface-container-high rounded" data-icon="zoom_in">zoom_in</button>
+<button class="material-symbols-outlined p-1 hover:bg-surface-container-high rounded" data-icon="zoom_out">zoom_out</button>
+<button class="material-symbols-outlined p-1 hover:bg-surface-container-high rounded" data-icon="fullscreen">fullscreen</button>
+</div>
+</div>
+<div class="flex-1 mindmap-grid p-stack-lg relative overflow-auto">
+<!-- SVG Path Connections (Simulated with simple CSS) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" style="filter: drop-shadow(0 0 2px rgba(0,0,0,0.05))">
+<path d="M 120 100 L 220 100" fill="none" stroke="#1B4D3E" stroke-dasharray="4" stroke-width="2"></path>
+<path d="M 340 100 L 440 100" fill="none" stroke="#1B4D3E" stroke-width="2"></path>
+<path d="M 440 100 Q 540 100 540 200" fill="none" stroke="#1B4D3E" stroke-width="2"></path>
+</svg>
+<!-- Nodes -->
+<div class="absolute top-[80px] left-[40px] z-10">
+<div class="bg-primary text-on-primary p-3 rounded-lg w-40 text-center shadow-sm">
+<p class="font-label-caps text-[10px] opacity-70">POSITION</p>
+<p class="font-title-sm text-sm">Standing / Seated</p>
+</div>
+</div>
+<div class="absolute top-[80px] left-[220px] z-10">
+<div class="bg-secondary text-on-secondary p-3 rounded-lg w-40 text-center shadow-sm">
+<p class="font-label-caps text-[10px] opacity-70">TECHNIQUE</p>
+<p class="font-title-sm text-sm">Arm Drag</p>
+</div>
+</div>
+<div class="absolute top-[80px] left-[440px] z-10">
+<div class="bg-primary text-on-primary p-3 rounded-lg w-40 text-center shadow-sm">
+<p class="font-label-caps text-[10px] opacity-70">POSITION</p>
+<p class="font-title-sm text-sm">Back Control</p>
+</div>
+</div>
+<div class="absolute top-[200px] left-[480px] z-10">
+<div class="bg-secondary text-on-secondary p-3 rounded-lg w-40 text-center shadow-sm">
+<p class="font-label-caps text-[10px] opacity-70">SUBMISSION</p>
+<p class="font-title-sm text-sm">Rear Naked Choke</p>
+</div>
+</div>
+<div class="absolute bottom-8 right-8">
+<img alt="Abstract map pattern" class="w-32 opacity-20" data-alt="A sophisticated abstract pattern composed of interconnected geometric lines and dots, suggesting a neural network or a complex technical map. The design uses a muted forest green and charcoal gray color scheme on a pristine off-white background, reflecting a professional and cerebral athletic intelligence brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5b5rEsnkJr2Ymbw4xZJyUbJxCrN73JYh7Ff0CpDG3NkRcJNo7whWOJ49bJ7CIoEOCRUQczXILjmauscssSRA-uunb5sLc5DrHOgkHMWc64k3ErIFNWKR8FX6BrVfqIt5IwCPHCD5HcUDK3TDJcRyxIE1PxSVnfW60KFZjCKUeSdIpTuzZ_o0zEVXvLX6-3x0nEWFCug5MB-IdeJy4lMBp_7-ZlUIBMIllo8sKBVKR4dR-PtpvUXPO5cbm3BA4KFiMf1FNs-j6lg"/>
+</div>
+</div>
+</div>
+<!-- Technique Chips Carousel -->
+<div class="flex flex-wrap gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-sm font-label-caps text-xs">Back Attacks</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-sm font-label-caps text-xs">No-Gi</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-sm font-label-caps text-xs">Half Guard</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-sm font-label-caps text-xs">Pins &amp; Control</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-sm font-label-caps text-xs">Guard Passing</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-sm font-label-caps text-xs">Submissions</span>
+</div>
+</div>
+<!-- Sidebar Cards (Span 4) -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Progress Insights Card -->
+<div class="bg-white border border-outline-variant rounded-xl p-6 space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<h3 class="font-label-caps text-label-caps text-primary">Critical Insights</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="priority_high">priority_high</span>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-surface-container-low rounded-lg border-l-4 border-secondary">
+<p class="font-title-sm text-sm mb-1">Shoulder Pressure</p>
+<p class="text-body-sm opacity-80">Struggled to maintain pressure during the Half Guard pass. Revisit shoulder positioning.</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg border-l-4 border-primary">
+<p class="font-title-sm text-sm mb-1">Arm Drag Entry</p>
+<p class="text-body-sm opacity-80">Execution was efficient. Focus on transition to back control in next session.</p>
+</div>
+</div>
+<button class="w-full text-center text-primary font-label-caps text-xs hover:underline">View All Analysis</button>
+</div>
+<!-- Technique Library Summary -->
+<div class="bg-white border border-outline-variant rounded-xl p-6 space-y-4">
+<h3 class="font-label-caps text-label-caps text-primary uppercase">Recent Library Entries</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between group cursor-pointer">
+<div>
+<p class="font-title-sm text-sm group-hover:text-primary transition-colors">Triangle Choke</p>
+<p class="text-[11px] text-outline">Submissions • 2 Sessions</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between group cursor-pointer border-t border-outline-variant pt-2">
+<div>
+<p class="font-title-sm text-sm group-hover:text-primary transition-colors">Knee Shield Pass</p>
+<p class="text-[11px] text-outline">Guard Passing • 1 Session</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="flex items-center justify-between group cursor-pointer border-t border-outline-variant pt-2">
+<div>
+<p class="font-title-sm text-sm group-hover:text-primary transition-colors">Side Control</p>
+<p class="text-[11px] text-outline">Pins • 5 Sessions</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Image/CTA Card -->
+<div class="relative h-48 rounded-xl overflow-hidden group">
+<img alt="Training visual" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A focused, cinematic wide shot of two professional athletes in black and green BJJ gis engaged in technical training on a dark gray mat. The lighting is low-key with dramatic highlights on the muscular tension and fabric textures, creating a mood of intense discipline and technical focus. The color palette is dominated by deep forest greens and charcoal blacks, aligning perfectly with the BJJ Memory Map brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj5vTfghGLp9svn5KKLz3608R-KqX6pLxaYmLuW4P6kzsJRVlEB-Gwt42-jOKqHf7CcWFl00b9lAtI1uAjI9Cu5nAC-aO7CN8kihQDz_yflz1QNUAvsqwn6ykrlqIfKXRTHfM0MTjmsL02Z73ifltSsE_UdDC9nYPK2cfXC0QGQENIb1zt4YfVdvLl7-mXBsh05lkZ4LKP9hlr9A-CaENR24RfOGbUQSbBM0dpDn4i2enM366fnDJTx5S_rIxnpeDR8pbNAlK06w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-6">
+<p class="text-white font-title-sm mb-2">Master the details.</p>
+<button class="bg-secondary text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-secondary/90 transition-all">Review Fundamentals</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Log Table / Transcript (Modern Card) -->
+<section class="bg-white border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-primary">Session Transcript</h3>
+<div class="flex gap-2">
+<button class="bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-lg text-xs font-label-caps">Export PDF</button>
+<button class="bg-surface-container-low text-on-surface-variant px-3 py-1 rounded-lg text-xs font-label-caps">JSON</button>
+</div>
+</div>
+<div class="p-8 space-y-6">
+<div class="flex gap-10">
+<div class="w-1/3">
+<p class="font-label-caps text-[10px] text-outline mb-2 uppercase">Raw Notes</p>
+<p class="text-body-sm leading-relaxed italic text-on-surface-variant">
+                                "We started with arm drag to back take, then worked on rear naked choke finishing details. After that we did half guard knee shield passing into side control, then an arm triangle setup. I struggled to keep shoulder pressure during the pass."
+                            </p>
+</div>
+<div class="w-2/3 grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<p class="font-label-caps text-[10px] text-outline uppercase">Identified Techniques</p>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 text-sm">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+                                        Arm Drag (Entries)
+                                    </li>
+<li class="flex items-center gap-2 text-sm">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+                                        Rear Naked Choke (Submissions)
+                                    </li>
+<li class="flex items-center gap-2 text-sm">
+<span class="w-2 h-2 bg-primary rounded-full"></span>
+                                        Half Guard (Guard)
+                                    </li>
+</ul>
+</div>
+<div class="space-y-4">
+<p class="font-label-caps text-[10px] text-outline uppercase">Coach's Focus</p>
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-lg">
+<p class="text-xs font-mono-sm">"Focus on the secondary arm positioning during the RNC to prevent the bridge."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sticky Progress Bar (Desktop Mini Interaction) -->
+<div class="fixed bottom-10 right-10 flex flex-col items-end gap-3 z-50">
+<div class="hidden bg-primary text-on-primary px-6 py-3 rounded-full shadow-lg items-center gap-3 animate-bounce" id="save-toast">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="font-label-caps text-xs">All Changes Synced</span>
+</div>
+<button class="bg-primary text-on-primary w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95 group relative" onclick="saveSession()">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+<span class="absolute right-full mr-4 bg-on-surface text-surface text-[10px] px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Save Progress</span>
+</button>
+</div>
+</main>
+<script>
+        function saveSession() {
+            const toast = document.getElementById('save-toast');
+            toast.style.display = 'flex';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Simple mindmap interactive feel
+        document.querySelectorAll('.mindmap-grid > div').forEach(node => {
+            node.addEventListener('mouseenter', () => {
+                node.style.transform = 'scale(1.05)';
+                node.style.zIndex = '50';
+            });
+            node.addEventListener('mouseleave', () => {
+                node.style.transform = 'scale(1)';
+                node.style.zIndex = '10';
+            });
+        });
+    </script>
+</body></html>

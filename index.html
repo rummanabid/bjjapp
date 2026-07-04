@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BJJ Memory Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Desktop navigation">
+      <div class="brand-block">
+        <h1>BJJ Memory Map</h1>
+        <p>Technical Mastery</p>
+      </div>
+      <nav class="side-nav">
+        <a class="active" href="#record"><span>Record</span></a>
+        <a href="#calendar"><span>Calendar</span></a>
+        <a href="#summary"><span>Mind Map</span></a>
+        <a href="#historyList"><span>History</span></a>
+      </nav>
+      <button id="seedButton" class="sidebar-cta" type="button">Load sample data</button>
+    </aside>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="top-search">
+          <span aria-hidden="true">Search</span>
+          <input id="searchInput" type="search" placeholder="Search techniques, positions...">
+        </div>
+        <a class="new-entry-button" href="#record">New Entry</a>
+      </header>
+
+      <main>
+        <section class="hero-section" id="home">
+          <div>
+            <p class="eyebrow">Training memory</p>
+            <h2>Log class, then review the map.</h2>
+            <p class="hero-copy">A quieter place to capture what you drilled, see it by date, and revisit the details that matter.</p>
+          </div>
+          <div class="dashboard">
+            <div class="metric">
+              <span id="sessionCount">0</span>
+              <p>Sessions</p>
+            </div>
+            <div class="metric">
+              <span id="techniqueCount">0</span>
+              <p>Techniques</p>
+            </div>
+            <div class="metric">
+              <span id="reviewCount">0</span>
+              <p>Review items</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="record-panel" id="record">
+          <div class="section-heading">
+            <p class="eyebrow">Record Session</p>
+            <h2>Speak naturally after class</h2>
+          </div>
+          <button id="recordButton" class="record-button" type="button" aria-live="polite">
+            <span></span>
+            Start voice note
+          </button>
+          <textarea id="transcriptInput" rows="7" placeholder="Example: We started with arm drag to back take, then worked rear naked choke finishing. After that we did half guard knee shield passing into side control, then an arm triangle setup."></textarea>
+          <div class="form-grid">
+            <label>
+              Class type
+              <select id="classType">
+                <option>No-gi</option>
+                <option>Gi</option>
+                <option>Open mat</option>
+                <option>Private</option>
+                <option>Competition</option>
+              </select>
+            </label>
+            <label>
+              Date
+              <input id="sessionDate" type="date">
+            </label>
+          </div>
+          <button id="generateButton" class="primary-button" type="button">Generate BJJ map</button>
+          <p id="speechStatus" class="status"></p>
+        </section>
+
+        <section class="search-panel quiet-panel">
+          <details>
+            <summary>
+              <span>
+                <span class="eyebrow">Filters</span>
+                Refine calendar, history, and library
+              </span>
+            </summary>
+            <div class="filter-grid">
+              <label>
+                Position
+                <select id="positionFilter" aria-label="Filter by position">
+                  <option value="All">All positions</option>
+                </select>
+              </label>
+            </div>
+            <div id="categoryFilters" class="filter-row"></div>
+          </details>
+        </section>
+
+        <section class="summary-panel" id="summary" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">Session Summary</p>
+            <input id="titleInput" class="title-input" aria-label="Session title">
+          </div>
+          <textarea id="summaryInput" rows="4" aria-label="Clean summary"></textarea>
+          <div id="tagList" class="tag-list"></div>
+          <div class="summary-grid">
+            <div class="map-card">
+              <div class="map-header">
+                <h3>Technique Map</h3>
+                <div class="button-row">
+                  <button id="exportButton" class="ghost-button compact" type="button">Export JSON</button>
+                  <button id="deleteButton" class="danger-button compact" type="button" hidden>Delete</button>
+                  <button id="saveButton" class="primary-button compact" type="button">Save session</button>
+                </div>
+              </div>
+              <div id="mindMap" class="mind-map"></div>
+              <div id="nodeNotePanel" class="node-note-panel" hidden>
+                <div class="node-note-header">
+                  <div>
+                    <p class="eyebrow">Node Notes</p>
+                    <h3 id="selectedNodeLabel">Select a node</h3>
+                  </div>
+                  <button id="clearNodeNoteButton" class="ghost-button compact" type="button">Clear</button>
+                </div>
+                <textarea id="nodeNoteInput" rows="4" placeholder="Add details for this exact position or technique..."></textarea>
+                <button id="saveNodeNoteButton" class="primary-button compact" type="button">Save node note</button>
+              </div>
+            </div>
+
+            <div class="analysis-rail">
+              <details open>
+                <summary>Techniques</summary>
+                <h3>Techniques</h3>
+                <div id="techniqueList" class="item-list"></div>
+              </details>
+              <details>
+                <summary>Review next</summary>
+                <h3>Critical Insights</h3>
+                <div id="reviewList" class="item-list"></div>
+              </details>
+            </div>
+          </div>
+          <details class="session-detail">
+            <summary>Transcript, positions, and mistakes</summary>
+            <div class="detail-grid">
+              <div>
+                <h3>Raw transcript</h3>
+                <p id="rawTranscript" class="detail-text"></p>
+              </div>
+              <div>
+                <h3>Positions</h3>
+                <div id="positionList" class="tag-list"></div>
+              </div>
+              <div>
+                <h3>Mistakes and lessons</h3>
+                <div id="mistakeList" class="item-list"></div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="calendar-panel" id="calendar">
+          <div class="calendar-heading">
+            <div class="section-heading">
+              <p class="eyebrow">Calendar</p>
+              <h2>What you learned by day</h2>
+            </div>
+            <div class="calendar-controls">
+              <button id="prevMonthButton" class="ghost-button compact" type="button" aria-label="Previous month">Prev</button>
+              <strong id="calendarMonthLabel"></strong>
+              <button id="nextMonthButton" class="ghost-button compact" type="button" aria-label="Next month">Next</button>
+            </div>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+          <div class="calendar-day-detail">
+            <h3 id="selectedDayTitle">Select a day</h3>
+            <div id="selectedDaySessions" class="session-list"></div>
+          </div>
+        </section>
+
+        <section class="content-grid secondary-grid">
+          <details class="panel-card drawer-section" open>
+            <summary>Session history</summary>
+            <div class="section-heading">
+              <p class="eyebrow">Session History</p>
+              <h2>Recent training</h2>
+            </div>
+            <div id="historyList" class="session-list"></div>
+          </details>
+          <details class="panel-card drawer-section">
+            <summary>Technique library</summary>
+            <div class="section-heading">
+              <p class="eyebrow">Technique Library</p>
+              <h2>Everything mentioned</h2>
+            </div>
+            <div id="libraryList" class="library-list"></div>
+          </details>
+        </section>
+
+        <section class="insight-panel quiet-panel">
+          <details>
+            <summary>Progress insights</summary>
+          <div class="section-heading">
+            <p class="eyebrow">Progress Insights</p>
+            <h2>What to revisit</h2>
+          </div>
+          <div id="insights" class="insights"></div>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#record">Record</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#summary">Map</a>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
